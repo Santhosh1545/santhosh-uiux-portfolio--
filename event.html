@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event | Santhosh</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <button id="back-to-top" class="back-to-top" title="Back to Top">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+  
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="scroll-progress-container">
+      <div class="scroll-progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="nav-logo"><a href="index.html">Santhosh.</a></div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="achievements.html" style="color: var(--accent);">Achievements</a></li>
+    </ul>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <a href="mailto:15santhosh2004@gmail.com" class="nav-cta">Hire Me</a>
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Event Header -->
+  <section class="section container" style="padding-top: 140px; border-bottom: none; padding-bottom: 20px; position: relative; overflow: hidden;">
+    <div class="hollow-text" id="hollow-event-text" aria-hidden="true">EVENT</div>
+    <a href="achievements.html" class="btn-secondary" style="margin-bottom: 40px; font-size: 14px; padding: 10px 20px; position: relative; z-index: 1;">&larr; Back to Achievements</a>
+    <div class="reveal" style="position: relative; z-index: 1;">
+      <span class="section-label" id="event-badge">Event</span>
+      <h1 id="event-title" style="font-size: clamp(36px, 5vw, 56px); margin-bottom: 24px;">Loading Event...</h1>
+      <p id="event-desc"></p>
+      <p id="event-count" style="margin-top: 24px; font-size: 14px; color: var(--accent); font-weight: 600; letter-spacing: 1px; text-transform: uppercase;"></p>
+    </div>
+  </section>
+
+  <!-- Images Gallery -->
+  <section class="container" style="padding-bottom: 120px;">
+    <div id="event-gallery" class="gallery-grid">
+      <!-- Dynamic images will be loaded here -->
+    </div>
+  </section>
+
+  <!-- Image Lightbox Modal for Fullscreen Viewing -->
+  <div id="image-modal" class="modal-overlay" onclick="if(event.target === this) closeImageModal()">
+    <div class="modal-box" style="padding: 20px; background: transparent; box-shadow: none; max-width: 90vw; display: flex; justify-content: center; align-items: center;">
+      <div class="modal-close" onclick="closeImageModal()" style="color: white; top: -10px; right: 0;">&#x2715;</div>
+      <img id="image-modal-img" src="" alt="Full Screen Screenshot" style="max-height: 85vh; width: auto; max-width: 100%; border-radius: 12px; margin: 0;">
+    </div>
+  </div>
+
+  <footer id="contact" class="section container" style="border-top: 1px solid var(--border);">
+    <div style="text-align: center; color: var(--text-muted); font-size: 14px;">
+       &copy; 2026 Santhosh.
+    </div>
+  </footer>
+
+  <script>
+    function openImageModal(src) {
+      document.getElementById('image-modal-img').src = src;
+      document.getElementById('image-modal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeImageModal() {
+      document.getElementById('image-modal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    const eventsData = {
+       'ai-product-sprint': {
+           title: 'Ai Product Sprint',
+           desc: 'Secured First Prize in the AI Product Sprint hosted by Karpagam College of Engineering. Competing against 25+ talented teams, we successfully conceptualized, designed, and deployed a fully functional AI-driven application based on a complex problem statement—all within a high-pressure, 3-hour time limit. This achievement highlights my ability to deliver rapid, high-fidelity design solutions and execute technical deployments under extreme deadlines.',
+           images: ['images/achievements/Ai product Sprint/WhatsApp Image 2026-03-14 at 5.43.41 PM (1).jpeg']
+       },
+       'codeathon': {
+           title: 'Codeathon',
+           desc: 'Achieved 2nd Runner Up and won a ₹10,000 Cash Prize in the intensive Codeathon competition held at Sri Eshwar College of Engineering, Coimbatore. Our team developed and deployed a comprehensive Women\'s Safety Project, focusing on real-time assistance and intuitive UI for emergency situations. This project showcased our ability to tackle critical social issues through technology, maintaining high design standards while ensuring the backend deployment was robust and reliable.',
+           images: [
+              'images/achievements/codeathon/WhatsApp Image 2026-03-14 at 5.43.36 PM (1).jpeg',
+              'images/achievements/codeathon/WhatsApp Image 2026-03-14 at 5.43.36 PM (2).jpeg',
+              'images/achievements/codeathon/WhatsApp Image 2026-03-14 at 5.43.37 PM (1).jpeg',
+              'images/achievements/codeathon/WhatsApp Image 2026-03-14 at 5.43.37 PM.jpeg'
+           ]
+       },
+       'webflowathon': {
+           title: 'Webflowathon',
+           desc: 'Secured Second Prize and a ₹7,500 Cash Prize in the Webflowathon, a grueling 24-hour UI/UX Design Hackathon conducted by Rathinam Institutions. We designed a groundbreaking Communication App for Diverse People, featuring an all-in-one accessibility suite: Speech-to-Text, Text-to-Speech, Sign-to-Text, Text-to-Sign translation, and an integrated Emergency SOS system. This project was praised for its deep empathy-driven design and complex feature integration within a tight 24-hour window.',
+           images: [
+              'images/achievements/webflowathon/WhatsApp Image 2026-03-14 at 5.43.39 PM (2).jpeg',
+              'images/achievements/webflowathon/WhatsApp Image 2026-03-14 at 5.43.40 PM (1).jpeg',
+              'images/achievements/webflowathon/WhatsApp Image 2026-03-14 at 5.43.40 PM.jpeg'
+           ]
+       },
+       'webtrix': {
+           title: 'Webtrix',
+           desc: 'Participated in the Webtrix UI/UX Design Competition, where we successfully conceptualized and designed the interface for EcoSafe, a specialized emergency application designed for college students. The project focused on bridging the gap between students and campus security, ensuring rapid response through a clean, accessible, and high-impact user interface.',
+           images: [
+              'images/achievements/webtrix/WhatsApp Image 2026-03-14 at 5.43.41 PM.jpeg'
+           ]
+       },
+       'technical-events': {
+           title: 'Technical Events',
+           desc: 'Throughout my academic journey, I have consistently competed and excelled in a wide range of platforms, including Hackathons, Paper Presentations, Project Expos, Technical Quizzes, and Design Challenges. With a track record of securing multiple First and Second Prizes, this gallery is a testament to my versatility, competitive drive, and dedication to multidisciplinary excellence in the field of technology and design.',
+           images: [
+              'images/achievements/technical events/WhatsApp Image 2026-03-14 at 5.43.35 PM (1).jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-14 at 5.43.35 PM.jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-14 at 5.43.39 PM.jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-14 at 5.43.40 PM (2).jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-14 at 5.43.40 PM (3).jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-15 at 12.25.20 PM (1).jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-15 at 12.25.20 PM (2).jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-15 at 12.25.20 PM (3).jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-15 at 12.25.20 PM.jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-15 at 12.25.21 PM (1).jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-15 at 12.25.21 PM.jpeg',
+              'images/achievements/technical events/WhatsApp Image 2026-03-15 at 12.25.22 PM.jpeg'
+           ]
+       },
+       'ideathon-coordinator': {
+           title: 'Student Coordinator of Ideathon Event',
+           desc: 'Coordinated a massive Ideathon that saw 106 teams battle it out from across districts and states. From the initial spark to the grand finale where only 18 teams made the cut, I managed every detail—from midnight planning and registration flows to the final award ceremony with prizes totaling ₹15,000. Through the grit and high-pressure deadlines, the event was hailed by participants as "the smoothest coordination" they had ever attended.',
+           images: [
+              'images/student coordinator/WhatsApp Image 2026-03-14 at 5.43.37 PM (2).jpeg',
+              'images/student coordinator/WhatsApp Image 2026-03-14 at 5.43.37 PM (3).jpeg',
+              'images/student coordinator/WhatsApp Image 2026-03-14 at 5.43.38 PM (1).jpeg'
+           ]
+       }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const eventId = params.get('id');
+      const eventData = eventsData[eventId];
+
+      if (eventData) {
+          document.getElementById('event-title').innerText = eventData.title;
+          document.getElementById('event-desc').innerText = eventData.desc;
+          document.getElementById('event-count').innerText = `📸 ${eventData.images.length} Photos`;
+          document.getElementById('hollow-event-text').innerText = eventData.title.toUpperCase();
+          document.title = `${eventData.title} | Santhosh`;
+
+          const gallery = document.getElementById('event-gallery');
+          
+          eventData.images.forEach((src, index) => {
+              const imgWrap = document.createElement('div');
+              imgWrap.className = 'gallery-image-wrap';
+              
+              const imgEl = document.createElement('img');
+              imgEl.src = src;
+              imgEl.alt = `${eventData.title} - Photo ${index + 1}`;
+              imgEl.onclick = () => openImageModal(src);
+              
+              imgWrap.appendChild(imgEl);
+              gallery.appendChild(imgWrap);
+          });
+      } else {
+          document.getElementById('event-title').innerText = "Event Not Found";
+          document.getElementById('event-desc').innerText = "Try going back and selecting a valid event.";
+      }
+    });
+
+  </script>
+  
+  <script src="script.js"></script>
+</body>
+</html>

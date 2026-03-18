@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements | Santhosh</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Navigation to separate event page
+    function viewEvent(id) {
+      window.location.href = `event.html?id=${id}`;
+    }
+  </script>
+</head>
+<body>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <button id="back-to-top" class="back-to-top" title="Back to Top">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+  
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="scroll-progress-container">
+      <div class="scroll-progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="nav-logo"><a href="index.html">Santhosh.</a></div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="achievements.html" style="color: var(--accent);">Achievements</a></li>
+    </ul>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <a href="mailto:15santhosh2004@gmail.com" class="nav-cta">Hire Me</a>
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="section container" style="padding-top: 140px; border-bottom: none; padding-bottom: 60px; position: relative; overflow: hidden;">
+    <div class="hollow-text" aria-hidden="true">EVENTS</div>
+    <div class="section-header reveal" style="margin-bottom: 20px; position: relative; z-index: 1;">
+      <span class="section-label">Hall of Fame</span>
+      <h2>Hackathons & Events</h2>
+      <p style="max-width: 700px; font-size: 18px;">Welcome to my journey map. Over the years, I've participated in 5+ Hackathons and 20+ Technical events. Click on any event to see the full gallery.</p>
+    </div>
+  </section>
+
+  <!-- Interactive Grid -->
+  <section class="container" style="padding-bottom: 120px;">
+    <div class="achieve-card-grid reveal">
+      
+      <!-- Event 1: AI Product Sprint -->
+      <div class="event-card" onclick="viewEvent('ai-product-sprint')">
+        <div class="event-img">
+          <img src="images/achievements/Ai product Sprint/WhatsApp Image 2026-03-14 at 5.43.41 PM (1).jpeg" alt="Ai Product Sprint">
+        </div>
+        <div class="event-info">
+          <span class="skill-chip">Event</span>
+          <h4>Ai Product Sprint</h4>
+          <span class="event-cta">View Event &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Event 2: Codeathon -->
+      <div class="event-card" onclick="viewEvent('codeathon')">
+        <div class="event-img">
+          <img src="images/achievements/codeathon/WhatsApp Image 2026-03-14 at 5.43.36 PM (1).jpeg" alt="Codeathon">
+        </div>
+        <div class="event-info">
+          <span class="skill-chip">Event</span>
+          <h4>Codeathon</h4>
+          <span class="event-cta">View Event &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Event 3: Webflowathon -->
+      <div class="event-card" onclick="viewEvent('webflowathon')">
+        <div class="event-img">
+          <img src="images/achievements/webflowathon/WhatsApp Image 2026-03-14 at 5.43.39 PM (2).jpeg" alt="Webflowathon">
+        </div>
+        <div class="event-info">
+           <span class="skill-chip">Event</span>
+          <h4>Webflowathon</h4>
+          <span class="event-cta">View Event &rarr;</span>
+        </div>
+      </div>
+      
+      <!-- Event 4: Webtrix -->
+      <div class="event-card" onclick="viewEvent('webtrix')">
+        <div class="event-img">
+          <img src="images/achievements/webtrix/WhatsApp Image 2026-03-14 at 5.43.41 PM.jpeg" alt="Webtrix">
+        </div>
+        <div class="event-info">
+           <span class="skill-chip">Event</span>
+          <h4>Webtrix</h4>
+          <span class="event-cta">View Event &rarr;</span>
+        </div>
+      </div>
+      
+      <!-- Event 5: Technical Events -->
+      <div class="event-card" onclick="viewEvent('technical-events')">
+        <div class="event-img">
+          <img src="images/achievements/technical events/WhatsApp Image 2026-03-14 at 5.43.35 PM (1).jpeg" alt="Technical Events">
+        </div>
+        <div class="event-info">
+           <span class="skill-chip">Event</span>
+          <h4>Technical Events</h4>
+          <span class="event-cta">View Event &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Ideathon Coordinator -->
+      <div class="event-card" onclick="viewEvent('ideathon-coordinator')">
+        <div class="event-img">
+          <img src="images/student coordinator/WhatsApp Image 2026-03-14 at 5.43.37 PM (2).jpeg" alt="Student Coordinator Ideathon">
+        </div>
+        <div class="event-info">
+          <span class="skill-chip">Leadership</span>
+          <h4>Student Coordinator of Ideathon Event</h4>
+          <span class="event-cta">View Event &rarr;</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer id="contact" class="section container" style="border-top: 1px solid var(--border);">
+    <div style="text-align: center; color: var(--text-muted); font-size: 14px;">
+       &copy; 2026 Santhosh.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
